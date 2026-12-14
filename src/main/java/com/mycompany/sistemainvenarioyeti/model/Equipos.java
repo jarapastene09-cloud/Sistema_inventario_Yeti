@@ -11,28 +11,20 @@ package com.mycompany.sistemainvenarioyeti.model;
 public class Equipos {
     
     private int id;
-    private String código;  
+    private String codigo;  
     private String marca; 
     private String modelo; 
     private int stock; 
     private Boolean estado;
     private Boolean incluyeCasco;
 
-    public Equipos(int id, String código, String marca, String modelo, int stock, Boolean estado, Boolean incluyeCasco) {
+    public Equipos(int id, String codigo, String marca, String modelo, int stock, Boolean estado, Boolean incluyeCasco) {
         this.id = id;
-        this.código = código;
+        this.codigo = codigo;
         this.marca = marca;
         this.modelo = modelo;
         this.stock = stock;
         this.estado = estado;
-        this.incluyeCasco = incluyeCasco;
-    }
-
-    public Boolean getIncluyeCasco() {
-        return incluyeCasco;
-    }
-
-    public void setIncluyeCasco(Boolean incluyeCasco) {
         this.incluyeCasco = incluyeCasco;
     }
 
@@ -44,12 +36,12 @@ public class Equipos {
         this.id = id;
     }
 
-    public String getCódigo() {
-        return código;
+    public String getCodigo() {
+        return codigo;
     }
 
-    public void setCódigo(String código) {
-        this.código = código;
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
     }
 
     public String getMarca() {
@@ -83,6 +75,16 @@ public class Equipos {
     public void setEstado(Boolean estado) {
         this.estado = estado;
     }
+
+    public Boolean getIncluyeCasco() {
+        return incluyeCasco;
+    }
+
+    public void setIncluyeCasco(Boolean incluyeCasco) {
+        this.incluyeCasco = incluyeCasco;
+    }
+
+    
     
     
 }

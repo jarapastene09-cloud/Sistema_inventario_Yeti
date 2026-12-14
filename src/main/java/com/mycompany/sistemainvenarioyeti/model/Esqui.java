@@ -19,18 +19,10 @@ public class Esqui extends Equipos{
     private String gama;
     private Boolean incluyeBastones;
 
-    public Esqui(String tipo, String gama, Boolean incluyeBastones, int id, String código, String marca, String modelo, int stock, Boolean estado, Boolean incluyeCasco) {
-        super(id, código, marca, modelo, stock, estado, incluyeCasco);
+    public Esqui(String tipo, String gama, Boolean incluyeBastones, int id, String codigo, String marca, String modelo, int stock, Boolean estado, Boolean incluyeCasco) {
+        super(id, codigo, marca, modelo, stock, estado, incluyeCasco);
         this.tipo = tipo;
         this.gama = gama;
-        this.incluyeBastones = incluyeBastones;
-    }
-
-    public Boolean getIncluyeBastones() {
-        return incluyeBastones;
-    }
-
-    public void setIncluyeBastones(Boolean incluyeBastones) {
         this.incluyeBastones = incluyeBastones;
     }
 
@@ -49,6 +41,16 @@ public class Esqui extends Equipos{
     public void setGama(String gama) {
         this.gama = gama;
     }
+
+    public Boolean getIncluyeBastones() {
+        return incluyeBastones;
+    }
+
+    public void setIncluyeBastones(Boolean incluyeBastones) {
+        this.incluyeBastones = incluyeBastones;
+    }
+
+    
     
     
     

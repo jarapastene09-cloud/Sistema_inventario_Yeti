@@ -17,17 +17,9 @@ public class Snowboard extends Equipos{
     private String talla;
     private String tipo; 
 
-    public Snowboard(String talla, String tipo, int id, String código, String marca, String modelo, int stock, Boolean estado, Boolean incluyeCasco) {
-        super(id, código, marca, modelo, stock, estado, incluyeCasco);
+    public Snowboard(String talla, String tipo, int id, String codigo, String marca, String modelo, int stock, Boolean estado, Boolean incluyeCasco) {
+        super(id, codigo, marca, modelo, stock, estado, incluyeCasco);
         this.talla = talla;
-        this.tipo = tipo;
-    }
-
-    public String getTipo() {
-        return tipo;
-    }
-
-    public void setTipo(String tipo) {
         this.tipo = tipo;
     }
 
@@ -38,7 +30,13 @@ public class Snowboard extends Equipos{
     public void setTalla(String talla) {
         this.talla = talla;
     }
-    
-  
-    
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
+    }
+
 }
