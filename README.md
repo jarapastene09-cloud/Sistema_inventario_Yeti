@@ -1,25 +1,25 @@
-# Sistema_inventario_Yeti
-Proyecto de examen para la asignatura de Programación Orientada a Objetos
-Integrantes: 
-Agustin Pastene , Jose Yañez
-Nombre de negocio y descripción en 3 a 5 líneas:
-Sistema inventario Yeti
-Yeti  es un sistema de inventario para registrar el arriendo  de  esquís, tablas de snowboard. Hoy registra en una planilla los equipos entregados a los visitantes, lo que provoca errores en el cobro de tarifas, códigos duplicados y extravío de equipamiento en temporada alta. Necesita una aplicación de escritorio para gestionar el inventario en arriendo, controlar su estado operativo y calcular el costo estimado de cada servicio.
-●	Elemento principal Equipo (C1): código,  marca, modelo, stock, estado, precio base, incluye casco
-Esquí: Tipo ski (pista o fuera de pista )incluye bastones.gama esquí (normal-prestige-demo) 
-Snowboard: talla de tabla, tipo tabla, incluye guantes
-●	Valor calculado (C2):
-Esquí: costo estimado de arriendo por jornada. Esquí $28.000, más $10000  si incluye casco. gama ( prestige + 5000/ demo + 10000)
-Snowboard: costo estimado de arriendo por jornada $30.000, más $10000  si incluye casco, park ( +5000).
-●	Comportamiento común (C3):
-Actualizar, validar disponibilidad, calcular costo arriendo, registrar arriendo, devolución y obtener detalle.
-●	Entidad relacionada (C4): visitante, con RUT, nombre completo y teléfono de 9 dígitos. Un visitante puede arrendar varios equipos.
- 
-●	Identificador (C5): código de equipo. Esquís y tablas de snowboard: dos letras y tres dígitos (EQ-001/SN-001).
-
-●	Estado (C6): Disponible, Arrendado y Devuelto, en ese orden.
-
-●	Para las variantes: Arriendo diario. max 3  Ski por persona y max  3 Snow por persona.
-Disponible -> Arriendo -> Devuelto.
-
-●	Diseño libre: El comportamiento común (C3) y el esquema de la base de datos los define la pareja como parte de su diseño.
+Ficha de propuesta: Sistema de Inventario Yeti Integrantes:
+Agustín Pastene
+José Yáñez
+Variante sorteada: Regla R2 | Interfaz I1
+Nombre del negocio y descripción (3 a 5 líneas):
+Sistema de Inventario Yeti (Inventario Arriendo Equipos) es un negocio dedicado al arriendo diario de esquís y tablas de snowboard. Hoy registra los préstamos de forma manual, lo que provoca desorden en el control de disponibilidad y errores en el cobro de accesorios. Necesita una aplicación de escritorio con interfaz de tema invernal (tonos azules y claros) para registrar los equipos en arriendo, conocer su estado y calcular el costo diario de cada servicio.
+Elemento principal, sus datos comunes y sus tipos, con los datos propios de cada tipo y su rango o lista de opciones (C1):
+•	Equipo: con código único, marca, modelo e indicador de casco (sí o no).
+•	Esquí: tipo (Estándar o Performance) e indicador de guantes (sí o no).
+•	Snowboard: tipo (All-Mountain o Freestyle) e indicador de muñequeras (sí o no).
+Valor calculado y regla de cálculo de cada tipo (C2):
+Costo diario de arriendo en pesos chilenos (CLP).
+•	Esquí: $20.000 por día, más $6.000 si incluye guantes (el casco no tiene costo adicional).
+•	Snowboard: $25.000 por día, más $5.000 si incluye muñequeras (el casco no tiene costo adicional).
+Comportamiento común y tipos que lo comparten (C3):
+Los tipos Esquí y Snowboard implementan la interfaz Arrendable, la cual define los métodos para actualizar el equipo, validar su disponibilidad, calcular el costo del arriendo diario, registrar el arriendo, registrar la devolución y obtener el detalle del equipo.
+Entidad relacionada y sus datos (C4):
+Cliente, con RUT (validado con dígito verificador), nombre completo y teléfono de 9 dígitos. Un cliente puede tener varios equipos asociados.
+Identificador único: formato y dos ejemplos válidos (C5):
+Código del equipo compuesto por dos letras mayúsculas y tres dígitos. Ejemplos válidos: EQ101 y SB205.
+Valores del estado, en orden (C6):
+Disponible, Arrendado y Devuelto, en ese orden (todo equipo nuevo se registra inicialmente como Disponible).
+Para las variantes: límite de elementos por entidad relacionada (R2) y requisito de interfaz (I1):
+Como máximo 3 esquís y 3 tablas de snowboard por cliente de forma independiente; si un registro supera el límite correspondiente, se rechaza indicando el motivo (R2). Todas las vistas usan una hoja de estilos propia con tema invernal en tonos azules y claros acorde al contexto (I1).
+	
