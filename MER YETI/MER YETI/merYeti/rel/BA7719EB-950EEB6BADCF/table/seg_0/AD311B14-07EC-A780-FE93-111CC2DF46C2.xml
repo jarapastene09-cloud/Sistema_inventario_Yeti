@@ -1,0 +1,180 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="AD311B14-07EC-A780-FE93-111CC2DF46C2" name="equipos">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<generatorID>2CFFEBD7-A3DE-407D-84EB-B109EB68AFA1</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<adequatelyNormalized>YES</adequatelyNormalized>
+<expectedVolumes></expectedVolumes>
+<maxVolumes></maxVolumes>
+<minVolumes></minVolumes>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id" id="60B443BE-30A8-2513-0903-95EBF52A3F11">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<comment><![CDATA[AUTO_INCREMENT]]></comment>
+<generatorID>226A7D24-8569-4078-9F8F-AD38A16D7E37</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="codigo" id="99DA41E9-FB7D-5305-C219-7BFC6D6C7DBB">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<generatorID>F3014DB4-2D62-4903-829C-2F0AC9A2B246</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>5</dataTypeSize>
+<ownDataTypeParameters>5,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="tipo" id="9F649B9C-3C30-E130-88DF-8538BBACB979">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<generatorID>D679BCFC-E693-45FE-9731-5F7127C7B006</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="marca" id="907A065F-27C4-CFCF-F446-93020BE56944">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<generatorID>8358F21F-EDF6-4CD4-BB39-2977A8EC3F8E</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>80</dataTypeSize>
+<ownDataTypeParameters>80,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="modelo" id="7B6C5314-E493-C459-B700-7E138966287A">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<generatorID>80AB2DF3-79F0-45FF-9357-746370EACDCA</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>80</dataTypeSize>
+<ownDataTypeParameters>80,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="incluye_casco" id="F495F199-C355-FEFA-492D-BBEC9B68EAF6">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<generatorID>D259E1B5-76EA-4721-98A4-B09960F663E7</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<defaultValue>&apos;N&apos;</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="estado" id="119BCCA7-E8BD-4F97-F9CA-85136F70F5DA">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<generatorID>1EE4FFC9-E8EA-44D6-8C74-BD9BE75B21A3</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<defaultValue>&apos;Disponible&apos;</defaultValue>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="cliente_id" id="97AD1B86-402D-AF76-7C1E-BFFD0073A3F0">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<generatorID>D85C24C1-E7B0-447D-9865-47DE581015D2</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="17BCF2E1-1751-B34D-096D-F5D2A5C90503" referredColumn="F69BEC90-2006-48B0-CC4F-664C4F805FE8"/>
+</associations>
+</Column>
+<Column name="tipo_detalle" id="7F521D52-17F3-DF1F-01E1-44EE27EEEECC">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<generatorID>BBC4076E-5DF6-460D-B737-5DA257A39748</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="incluye_complemento" id="42472D4C-6E14-34EA-0537-B741B00858F9">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<generatorID>4369922F-4D1F-4D47-8046-4C13CD6434CF</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<defaultValue>&apos;N&apos;</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="2D7B2E75-9E65-9F60-C8B2-E05DCDEA9490" name="pk_equipos">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<generatorID>E7EED48B-414C-4A4E-8D97-7674750317D5</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="60B443BE-30A8-2513-0903-95EBF52A3F11"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="C5381464-75D6-C298-1582-4527BF7D2592" name="uq_equipos_codigo">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<generatorID>9C4B67DD-7C9F-401A-8731-058162A36685</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="99DA41E9-FB7D-5305-C219-7BFC6D6C7DBB"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="5CDB74BE-D912-7BD1-E1DD-49845953A88E" name="fk_equipos_cliente">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<generatorID>C95CAD7B-AB06-4E22-B95D-F072A62A2933</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="97AD1B86-402D-AF76-7C1E-BFFD0073A3F0"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

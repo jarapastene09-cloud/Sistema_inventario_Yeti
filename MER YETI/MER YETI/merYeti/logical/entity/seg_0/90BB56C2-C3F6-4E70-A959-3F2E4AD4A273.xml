@@ -1,0 +1,96 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="90BB56C2-C3F6-4E70-A959-3F2E4AD4A273" name="clientes">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<adequatelyNormalized>YES</adequatelyNormalized>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id" id="17ED1765-B807-4A01-BBD2-B32D474E3EBD">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<comment><![CDATA[AUTO_INCREMENT]]></comment>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+</Attribute>
+<Attribute name="rut" id="41F565EE-104F-4BA5-A5A7-AC078999881B">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+</Attribute>
+<Attribute name="nombre_completo" id="108E2B8A-6F13-4F9E-BB19-FB59F8B064D5">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>120</dataTypeSize>
+<ownDataTypeParameters>120,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="telefono" id="2A2F71F4-DCAA-4387-BCDA-629337B9953F">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>9</dataTypeSize>
+<ownDataTypeParameters>9,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="77E5C5C0-3740-4B79-96B0-E30A6F7B0526" name="pk_clientes">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>17ED1765-B807-4A01-BBD2-B32D474E3EBD</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="11CAD9A8-9BBB-41ED-A616-103247E404F0" name="uq_clientes_rut">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<usedAttributes>
+<attributeRef>41F565EE-104F-4BA5-A5A7-AC078999881B</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>

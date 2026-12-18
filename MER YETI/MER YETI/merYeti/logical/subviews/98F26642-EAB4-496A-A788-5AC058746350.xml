@@ -1,0 +1,49 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Diagram class="oracle.dbtools.crest.swingui.logical.DPVLogical" name="Logical" id="98F26642-EAB4-496A-A788-5AC058746350">
+<createdBy>Yeti</createdBy>
+<modifiedBy>Allen</modifiedBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<autoRoute>false</autoRoute>
+<boxInbox>false</boxInbox>
+<showLegend>false</showLegend>
+<showLabels>true</showLabels>
+<showRelAttributes>true</showRelAttributes>
+<gridEnabled>false</gridEnabled>
+<showGrid>false</showGrid>
+<diagramColor>-1</diagramColor>
+<display>true</display>
+<notation>2</notation>
+<objectViews>
+<OView class="oracle.dbtools.crest.swingui.logical.TVEntity" oid="2CFFEBD7-A3DE-407D-84EB-B109EB68AFA1" otype="Entity" vid="B3A69EE5-1524-4542-BE79-3B3EE6D98530">
+<hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
+<bounds x="490" y="65" width="350" height="265"/>
+</OView>
+<OView class="oracle.dbtools.crest.swingui.logical.TVEntity" oid="90BB56C2-C3F6-4E70-A959-3F2E4AD4A273" otype="Entity" vid="39C0DB8E-47A8-4EC0-9F08-D0C4C521B459">
+<hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
+<bounds x="25" y="120" width="275" height="155"/>
+</OView>
+</objectViews>
+<connectors>
+<Connector class="oracle.dbtools.crest.swingui.logical.TVRelation" oid="C95CAD7B-AB06-4E22-B95D-F072A62A2933" otype="Relation" vid_source="39C0DB8E-47A8-4EC0-9F08-D0C4C521B459" vid_target="B3A69EE5-1524-4542-BE79-3B3EE6D98530">
+<hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
+<backgroundColor>-16777216</backgroundColor>
+<lineWidth>1</lineWidth>
+<sourceLabel class="oracle.dbtools.crest.model.design.Label">
+<site>0</site>
+<labelBounds x="310" y="169" width="150" height="26"/>
+<noBackgroundColor>true</noBackgroundColor>
+<noForegroundColor>true</noForegroundColor>
+</sourceLabel>
+<targetLabel class="oracle.dbtools.crest.model.design.Label">
+<site>2</site>
+<labelBounds x="334" y="198" width="150" height="26"/>
+<noBackgroundColor>true</noBackgroundColor>
+<noForegroundColor>true</noForegroundColor>
+</targetLabel>
+<points>
+<point x="300" y="195"/>
+<point x="490" y="195"/>
+</points>
+</Connector>
+</connectors>
+</Diagram>

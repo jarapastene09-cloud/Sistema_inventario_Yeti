@@ -1,0 +1,21 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="fk_equipos_cliente" directorySegmentName="seg_0" id="C95CAD7B-AB06-4E22-B95D-F072A62A2933">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<sourcePk>77E5C5C0-3740-4B79-96B0-E30A6F7B0526</sourcePk>
+<identifying>false</identifying>
+<nameOnSource>tiene</nameOnSource>
+<nameOnTarget>pertenece a</nameOnTarget>
+<optionalSource>true</optionalSource>
+<optionalTarget>false</optionalTarget>
+<sourceCardinality>1</sourceCardinality>
+<sourceEntity>90BB56C2-C3F6-4E70-A959-3F2E4AD4A273</sourceEntity>
+<targetCardinalityString>*</targetCardinalityString>
+<targetEntity>2CFFEBD7-A3DE-407D-84EB-B109EB68AFA1</targetEntity>
+<transferable>true</transferable>
+<deleteRule>NO ACTION</deleteRule>
+</Relation>

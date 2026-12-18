@@ -1,0 +1,92 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="0DB66244-9A8C-BF88-02CC-05730F08D411" name="clientes">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<generatorID>90BB56C2-C3F6-4E70-A959-3F2E4AD4A273</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<adequatelyNormalized>YES</adequatelyNormalized>
+<expectedVolumes></expectedVolumes>
+<maxVolumes></maxVolumes>
+<minVolumes></minVolumes>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id" id="F69BEC90-2006-48B0-CC4F-664C4F805FE8">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<comment><![CDATA[AUTO_INCREMENT]]></comment>
+<generatorID>17ED1765-B807-4A01-BBD2-B32D474E3EBD</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="rut" id="CD925680-0B6D-BC1D-3C80-51253EBBEC4F">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<generatorID>41F565EE-104F-4BA5-A5A7-AC078999881B</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre_completo" id="2B8D8B9B-AE04-0F2E-0F47-FCC04F367E0D">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<generatorID>108E2B8A-6F13-4F9E-BB19-FB59F8B064D5</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>120</dataTypeSize>
+<ownDataTypeParameters>120,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="telefono" id="C0BE010C-EB5F-AACD-C382-455196BBA666">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<generatorID>2A2F71F4-DCAA-4387-BCDA-629337B9953F</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>9</dataTypeSize>
+<ownDataTypeParameters>9,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="BE3BAEB3-654D-FFA1-3987-706552304B11" name="pk_clientes">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<generatorID>77E5C5C0-3740-4B79-96B0-E30A6F7B0526</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="F69BEC90-2006-48B0-CC4F-664C4F805FE8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="ECE7777D-5BFC-74CF-B26E-192B1D1A743E" name="uq_clientes_rut">
+<createdBy>Allen</createdBy>
+<createdTime>2026-12-18 06:16:49 UTC</createdTime>
+<generatorID>11CAD9A8-9BBB-41ED-A616-103247E404F0</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="CD925680-0B6D-BC1D-3C80-51253EBBEC4F"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

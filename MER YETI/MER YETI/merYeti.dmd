@@ -1,0 +1,8 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="Script-Yeti" id="34F74D2F-80FE-40F6-8906-4C82C943EC81" version="3.5">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<ownerDesignName>Yeti</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>34F74D2F-80FE-40F6-8906-4C82C943EC81</designId>
+</OSDM_Design>

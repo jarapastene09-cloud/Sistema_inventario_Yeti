@@ -1,0 +1,177 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="2CFFEBD7-A3DE-407D-84EB-B109EB68AFA1" name="equipos">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<adequatelyNormalized>YES</adequatelyNormalized>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<normalForm>Third</normalForm>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="id" id="226A7D24-8569-4078-9F8F-AD38A16D7E37">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<comment><![CDATA[AUTO_INCREMENT]]></comment>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+</Attribute>
+<Attribute name="codigo" id="F3014DB4-2D62-4903-829C-2F0AC9A2B246">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>5</dataTypeSize>
+<ownDataTypeParameters>5,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="tipo" id="D679BCFC-E693-45FE-9731-5F7127C7B006">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="marca" id="8358F21F-EDF6-4CD4-BB39-2977A8EC3F8E">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>80</dataTypeSize>
+<ownDataTypeParameters>80,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="modelo" id="80AB2DF3-79F0-45FF-9357-746370EACDCA">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>80</dataTypeSize>
+<ownDataTypeParameters>80,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="incluye_casco" id="D259E1B5-76EA-4721-98A4-B09960F663E7">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<defaultValue>FALSE</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="estado" id="1EE4FFC9-E8EA-44D6-8C74-BD9BE75B21A3">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<defaultValue>&apos;Disponible&apos;</defaultValue>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="cliente_id" id="D85C24C1-E7B0-447D-9865-47DE581015D2">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<generatorID>C95CAD7B-AB06-4E22-B95D-F072A62A2933</generatorID>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<referedAttribute>17ED1765-B807-4A01-BBD2-B32D474E3EBD</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<ownDataTypeParameters>,10,0</ownDataTypeParameters>
+</Attribute>
+<Attribute name="tipo_detalle" id="BBC4076E-5DF6-460D-B737-5DA257A39748">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>20</dataTypeSize>
+<ownDataTypeParameters>20,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="incluye_complemento" id="4369922F-4D1F-4D47-8046-4C13CD6434CF">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT006</logicalDatatype>
+<defaultValue>FALSE</defaultValue>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+<identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
+<identifier id="E7EED48B-414C-4A4E-8D97-7674750317D5" name="pk_equipos">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<pk>true</pk>
+<usedAttributes>
+<attributeRef>226A7D24-8569-4078-9F8F-AD38A16D7E37</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="9C4B67DD-7C9F-401A-8731-058162A36685" name="uq_equipos_codigo">
+<createdBy>Yeti</createdBy>
+<createdTime>2026-12-18 06:15:10 UTC</createdTime>
+<ownerDesignName>Script-Yeti</ownerDesignName>
+<engineerTo>
+<item key="BA7719EB-9253-F701-1ED5-950EEB6BADCF" value="true"/>
+</engineerTo>
+<usedAttributes>
+<attributeRef>F3014DB4-2D62-4903-829C-2F0AC9A2B246</attributeRef>
+</usedAttributes>
+</identifier>
+</identifiers>
+</Entity>
