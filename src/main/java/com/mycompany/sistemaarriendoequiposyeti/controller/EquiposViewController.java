@@ -24,17 +24,18 @@ import java.util.Locale;
 public class EquiposViewController {
     @FXML private TextField txtBuscar;
     @FXML private TableView<Equipo> tabla;
-    @FXML private TableColumn<Equipo, String> colCodigo, colTipo, colEquipo, colCliente, colEstado, colCosto;
+    @FXML private TableColumn<Equipo, String> colCodigo, colTipo, colMarca, colModelo, colCliente, colEstado, colCosto;
     @FXML private Label lblMensaje, lblConteo;
     private final EquipoRepository repository = new EquipoRepository();
     private final ObservableList<Equipo> equipos = FXCollections.observableArrayList();
     private final FilteredList<Equipo> filtrados = new FilteredList<>(equipos);
 
-@FXML
+    @FXML
     private void initialize() {
         colCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
         colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipo()));
-        colEquipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getMarca() + " " + c.getValue().getModelo()));
+        colMarca.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getMarca()));
+        colModelo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getModelo()));
         colCliente.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCliente().getNombreCompleto()));
         colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado().getEtiqueta()));
         colCosto.setCellValueFactory(c -> new SimpleStringProperty(NumberFormat.getCurrencyInstance(Locale.forLanguageTag("es-CL")).format(c.getValue().calcularCostoDiario())));
