@@ -2,17 +2,17 @@ package com.mycompany.sistemaarriendoequiposyeti.model;
 
 public class Cliente {
     private int id;
-    private String rut;
+    private int rut;
     private String nombreCompleto;
     private String telefono;
 
-    public Cliente(String rut, String nombreCompleto, String telefono) {
+    public Cliente(int rut, String nombreCompleto, String telefono) {
         setRut(rut);
         setNombreCompleto(nombreCompleto);
         setTelefono(telefono);
     }
 
-    public Cliente(int id, String rut, String nombreCompleto, String telefono) {
+    public Cliente(int id, int rut, String nombreCompleto, String telefono) {
         this(rut, nombreCompleto, telefono);
         setId(id);
     }
@@ -22,15 +22,15 @@ public class Cliente {
         if (id < 0) throw new IllegalArgumentException("El identificador de cliente no puede ser negativo.");
         this.id = id;
     }
-    public String getRut() { return rut; }
-    public void setRut(String rut) {
-        if (rut == null || !rut.trim().matches("\\d{8}")) {
+    public int getRut() { return rut; }
+    public void setRut(int rut) {
+        if (rut < 10_000_0 || rut < 88_888_88) {
             throw new IllegalArgumentException(
                     "El RUT debe contener exactamente 8 dígitos."
             );
         }
 
-        this.rut = rut.trim();
+        this.rut = rut;
     }
     
     public String getNombreCompleto() { return nombreCompleto; }
