@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?><?import javafx.scene.control.*?><?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.sistemaarriendoequiposyeti.controller.EquiposViewController" prefWidth="1000" prefHeight="650" styleClass="app-root">
+    <top>
+        <VBox spacing="10" styleClass="top-panel">
+            <padding>
+                <Insets top="22" right="24" bottom="16" left="24"/>
+            </padding>
+            <Label text="YETI | Inventario de arriendo" styleClass="title"/>
+            <Label text="Equipos de nieve | Esquís y snowboards" styleClass="subtitle"/>
+            <HBox spacing="10">
+                <TextField fx:id="txtBuscar" promptText="Buscar equipo por código, tipo, marca o modelo" HBox.hgrow="ALWAYS" onAction="#onBuscar"/>
+                <Button text="Buscar" onAction="#onBuscar" styleClass="primary-button"/>
+                <Button text="Nuevo equipo" onAction="#onNuevo" styleClass="primary-button"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="18" right="24" bottom="18" left="24"/>
+            </padding>
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="88"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
+                    <TableColumn fx:id="colMarca" text="Marca" prefWidth="120"/>
+                    <TableColumn fx:id="colModelo" text="Modelo" prefWidth="120"/>
+                    <TableColumn fx:id="colCliente" text="Cliente" prefWidth="180"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="105"/>
+                    <TableColumn fx:id="colCosto" text="Costo diario" prefWidth="115"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8">
+                <Button text="Editar" onAction="#onEditar"/>
+                <Button text="Arrendar" onAction="#onArrendar"/>
+                <Button text="Registrar devolución" onAction="#onDevolver"/>
+                <Button text="Eliminar" onAction="#onEliminar" styleClass="danger-button"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblConteo" text="0 equipos" styleClass="status-label"/>
+            </HBox>
+            <Label fx:id="lblMensaje" wrapText="true" styleClass="message-label"/>
+        </VBox>
+    </center>
+</BorderPane>
