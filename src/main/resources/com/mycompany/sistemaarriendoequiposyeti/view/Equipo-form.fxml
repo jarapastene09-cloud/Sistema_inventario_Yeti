@@ -1,65 +1,91 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.geometry.Insets?><?import javafx.scene.control.*?><?import javafx.scene.layout.*?>
-<BorderPane xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.sistemaarriendoequiposyeti.controller.EquipoFormController" prefWidth="960" prefHeight="600" styleClass="form-root">
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600" prefWidth="960" styleClass="form-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.sistemaarriendoequiposyeti.controller.EquipoFormController">
     <top>
         <VBox spacing="5" styleClass="top-panel">
             <padding>
-                <Insets top="18" right="22" bottom="12" left="22"/>
+                <Insets bottom="12" left="22" right="22" top="18" />
             </padding>
-            <Label fx:id="lblTitulo" text="Registrar equipo" styleClass="title"/>
-            <Label text="Los cambios se guardan en MySQL." styleClass="subtitle"/>
+            <Label fx:id="lblTitulo" styleClass="title" text="Registrar equipo" />
+            <Label styleClass="subtitle" />
         </VBox>
     </top>
     <center>
         <HBox spacing="28">
             <padding>
-                <Insets top="16" right="22" bottom="10" left="22"/>
+                <Insets bottom="10" left="22" right="22" top="16" />
             </padding>
-            <VBox spacing="12" HBox.hgrow="ALWAYS" prefWidth="450">
+            <VBox prefWidth="450" spacing="12" HBox.hgrow="ALWAYS">
                 <GridPane hgap="12" vgap="9">
                     <columnConstraints>
-                        <ColumnConstraints minWidth="145"/>
-                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="145" />
+                        <ColumnConstraints hgrow="ALWAYS" />
                     </columnConstraints>
-                    <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="cbTipo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-                    <Label text="Código" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtCodigo" promptText="EQ101" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-                    <Label text="Marca" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtMarca" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
-                    <Label text="Modelo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtModelo" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
-                    <Label text="Estado" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="cbEstado" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    <Label text="Tipo" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <ComboBox fx:id="cbTipo" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                    <Label text="Código" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <TextField fx:id="txtCodigo" promptText="EQ101" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                    <Label text="Marca" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <TextField fx:id="txtMarca" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                    <Label text="Modelo" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                    <TextField fx:id="txtModelo" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                    <Label text="Estado" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                    <ComboBox fx:id="cbEstado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
                 </GridPane>
-                <CheckBox fx:id="chkCasco" text="Incluye casco"/>
-                <Separator/>
+                <CheckBox fx:id="chkCasco" text="Incluye casco" />
+                <Separator />
                 <VBox fx:id="boxEsqui" spacing="8">
-                    <Label text="Datos del esquí" styleClass="section-title"/>
-                    <ComboBox fx:id="cbTipoEsqui" promptText="Estándar o Performance" maxWidth="Infinity"/>
-                    <CheckBox fx:id="chkGuantes" text="Incluye guantes"/>
+                    <Label styleClass="section-title" text="Datos del esquí" />
+                    <ComboBox fx:id="cbTipoEsqui" maxWidth="Infinity" promptText="Estándar o Performance" />
+                    <CheckBox fx:id="chkGuantes" text="Incluye guantes" />
                 </VBox>
                 <VBox fx:id="boxSnowboard" spacing="8">
-                    <Label text="Datos del snowboard" styleClass="section-title"/>
-                    <ComboBox fx:id="cbTipoSnowboard" promptText="All-Mountain o Freestyle" maxWidth="Infinity"/>
-                    <CheckBox fx:id="chkMunequeras" text="Incluye muñequeras"/>
+                    <Label styleClass="section-title" text="Datos del snowboard" />
+                    <ComboBox fx:id="cbTipoSnowboard" maxWidth="Infinity" promptText="All-Mountain o Freestyle" />
+                    <CheckBox fx:id="chkMunequeras" text="Incluye muñequeras" />
                 </VBox>
             </VBox>
-            <VBox spacing="12" HBox.hgrow="ALWAYS" prefWidth="450">
-                <Label text="Cliente asociado" styleClass="section-title"/>
-                <ComboBox fx:id="cbCliente" promptText="Selecciona un cliente" maxWidth="Infinity"/>
-                <CheckBox fx:id="checkboxNuevoCliente" text="Registrar cliente nuevo"/>
+            <VBox prefWidth="450" spacing="12" HBox.hgrow="ALWAYS">
+                <Label styleClass="section-title" text="Cliente asociado" />
+                <ComboBox fx:id="cbCliente" maxWidth="Infinity" promptText="Selecciona un cliente" />
+                <CheckBox fx:id="checkboxNuevoCliente" text="Registrar cliente nuevo" />
                 <GridPane fx:id="gridCliente" hgap="12" vgap="8">
                     <columnConstraints>
-                        <ColumnConstraints minWidth="130"/>
-                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="130" />
+                        <ColumnConstraints hgrow="ALWAYS" />
                     </columnConstraints>
-                    <Label text="RUT" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtRut" promptText="123456789" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-                    <Label text="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtNombre" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-                    <Label text="Teléfono (9 dígitos)" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtTelefono" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="RUT" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="txtRut" promptText="123456789" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                    <Label text="Nombre completo" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                    <Label text="Teléfono (9 dígitos)" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <TextField fx:id="txtTelefono" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
                 </GridPane>
             </VBox>
         </HBox>
@@ -67,14 +93,13 @@
     <bottom>
         <VBox spacing="8">
             <padding>
-                <Insets top="10" right="22" bottom="14" left="22"/>
+                <Insets bottom="14" left="22" right="22" top="10" />
             </padding>
-            <Label fx:id="lblMensaje" wrapText="true" maxWidth="Infinity" styleClass="message-label"/>
-            <HBox spacing="10" alignment="CENTER_RIGHT">
-                <Button text="Cancelar" onAction="#onCancelar"/>
-                <Button fx:id="btnGuardar" text="Guardar" onAction="#onGuardar" styleClass="primary-button" defaultButton="true"/>
+            <Label fx:id="lblMensaje" maxWidth="Infinity" styleClass="message-label" wrapText="true" />
+            <HBox alignment="CENTER_RIGHT" spacing="10">
+                <Button onAction="#onCancelar" text="Cancelar" />
+                <Button fx:id="btnGuardar" defaultButton="true" onAction="#onGuardar" styleClass="primary-button" text="Guardar" />
             </HBox>
         </VBox>
     </bottom>
 </BorderPane>
-
