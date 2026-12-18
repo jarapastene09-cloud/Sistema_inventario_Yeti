@@ -24,7 +24,8 @@
                 <columns>
                     <TableColumn fx:id="colCodigo" text="Código" prefWidth="88"/>
                     <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100"/>
-                    <TableColumn fx:id="colEquipo" text="Equipo" prefWidth="155"/>
+                    <TableColumn fx:id="colMarca" text="Marca" prefWidth="120"/>
+                    <TableColumn fx:id="colModelo" text="Modelo" prefWidth="120"/>
                     <TableColumn fx:id="colCliente" text="Cliente" prefWidth="180"/>
                     <TableColumn fx:id="colEstado" text="Estado" prefWidth="105"/>
                     <TableColumn fx:id="colCosto" text="Costo diario" prefWidth="115"/>
@@ -42,4 +43,3 @@
         </VBox>
     </center>
 </BorderPane>
-
