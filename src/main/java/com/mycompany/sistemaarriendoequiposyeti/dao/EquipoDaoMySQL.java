@@ -17,24 +17,67 @@ import java.util.List;
 public class EquipoDaoMySQL implements EquipoDAO {
     @Override
     public List<Equipo> obtenerTodos() throws PersistenciaException {
-        String sql = "SELECT e.id, e.codigo, e.tipo, e.marca, e.modelo, e.incluye_casco, e.estado, e.tipo_detalle, e.incluye_complemento, c.id AS cliente_id, c.rut, c.nombre_completo, c.telefono FROM equipos e JOIN clientes c ON c.id=e.cliente_id ORDER BY e.id";
+        String sql = "SELECT * FROM equipos e "
+        + "JOIN clientes c ON c.id = e.cliente_id "
+        + "ORDER BY e.id";
+
         List<Equipo> equipos = new ArrayList<>();
-        try (Connection conexion = ConexionBD.getConnection(); PreparedStatement sentencia = conexion.prepareStatement(sql); ResultSet resultado = sentencia.executeQuery()) {
+
+        try (Connection conexion = ConexionBD.getConnection();
+             PreparedStatement sentencia = conexion.prepareStatement(sql);
+             ResultSet resultado = sentencia.executeQuery()) {
+
             while (resultado.next()) {
-                Cliente cliente = new Cliente(resultado.getInt("cliente_id"), resultado.getString("rut"), resultado.getString("nombre_completo"), resultado.getString("telefono"));
-                EstadoEquipo estado = EstadoEquipo.desdeEtiqueta(resultado.getString("estado"));
+                Cliente cliente = new Cliente(
+                        resultado.getInt("cliente_id"),
+                        resultado.getInt("rut"),
+                        resultado.getString("nombre_completo"),
+                        resultado.getString("telefono")
+                );
+
+                EstadoEquipo estado =
+                        EstadoEquipo.desdeEtiqueta(resultado.getString("estado"));
+
+                String tipo = resultado.getString("tipo");
                 Equipo equipo;
-                if ("Esquí".equals(resultado.getString("tipo"))) {
-                    equipo = new Esqui(resultado.getString("codigo"), resultado.getString("marca"), resultado.getString("modelo"), resultado.getBoolean("incluye_casco"), resultado.getString("tipo_detalle"), resultado.getBoolean("incluye_complemento"), estado, cliente);
+
+                if (Esqui.TIPO.equalsIgnoreCase(tipo)) {
+                    equipo = new Esqui(
+                            resultado.getString("codigo"),
+                            resultado.getString("marca"),
+                            resultado.getString("modelo"),
+                            resultado.getBoolean("incluye_casco"),
+                            resultado.getString("tipo_detalle"),
+                            resultado.getBoolean("incluye_complemento"),
+                            estado,
+                            cliente
+                    );
+                } else if (Snowboard.TIPO.equalsIgnoreCase(tipo)) {
+                    equipo = new Snowboard(
+                            resultado.getString("codigo"),
+                            resultado.getString("marca"),
+                            resultado.getString("modelo"),
+                            resultado.getBoolean("incluye_casco"),
+                            resultado.getString("tipo_detalle"),
+                            resultado.getBoolean("incluye_complemento"),
+                            estado,
+                            cliente
+                    );
                 } else {
-                    equipo = new Snowboard(resultado.getString("codigo"), resultado.getString("marca"), resultado.getString("modelo"), resultado.getBoolean("incluye_casco"), resultado.getString("tipo_detalle"), resultado.getBoolean("incluye_complemento"), estado, cliente);
+                    throw new IllegalArgumentException(
+                            "Tipo de equipo desconocido en la base: " + tipo
+                    );
                 }
+
                 equipo.setId(resultado.getInt("id"));
                 equipos.add(equipo);
             }
+
             return equipos;
+
         } catch (SQLException | IllegalArgumentException e) {
-            throw new PersistenciaException("No se pudieron cargar los equipos. Revisa la conexión y la estructura de MySQL.", e);
+            throw new PersistenciaException(
+                    "Error al cargar equipos: " + e.getMessage(), e);
         }
     }
 
@@ -42,7 +85,7 @@ public class EquipoDaoMySQL implements EquipoDAO {
     public List<Cliente> obtenerClientes() throws PersistenciaException {
         List<Cliente> clientes = new ArrayList<>();
         try (Connection conexion = ConexionBD.getConnection(); PreparedStatement sentencia = conexion.prepareStatement("SELECT id, rut, nombre_completo, telefono FROM clientes ORDER BY nombre_completo"); ResultSet resultado = sentencia.executeQuery()) {
-            while (resultado.next()) clientes.add(new Cliente(resultado.getInt("id"), resultado.getString("rut"), resultado.getString("nombre_completo"), resultado.getString("telefono")));
+            while (resultado.next()) clientes.add(new Cliente(resultado.getInt("id"), resultado.getInt("rut"), resultado.getString("nombre_completo"), resultado.getString("telefono")));
             return clientes;
         } catch (SQLException | IllegalArgumentException e) {
             throw new PersistenciaException("No se pudieron cargar los clientes. Revisa la conexión y la estructura de MySQL.", e);
@@ -53,7 +96,7 @@ public class EquipoDaoMySQL implements EquipoDAO {
     public void guardarCliente(Cliente cliente) throws PersistenciaException {
         String sql = "INSERT INTO clientes (rut, nombre_completo, telefono) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE nombre_completo=VALUES(nombre_completo), telefono=VALUES(telefono)";
         try (Connection conexion = ConexionBD.getConnection(); PreparedStatement sentencia = conexion.prepareStatement(sql)) {
-            sentencia.setString(1, cliente.getRut());
+            sentencia.setInt(1, cliente.getRut());
             sentencia.setString(2, cliente.getNombreCompleto());
             sentencia.setString(3, cliente.getTelefono());
             sentencia.executeUpdate();
@@ -64,24 +107,53 @@ public class EquipoDaoMySQL implements EquipoDAO {
 
     @Override
     public void insertar(Equipo equipo) throws PersistenciaException {
-        String sqlCuenta = "SELECT id FROM equipos WHERE cliente_id=? AND tipo=?";
-        String sqlInsert = "INSERT INTO equipos (codigo,tipo,marca,modelo,incluye_casco,estado,cliente_id,tipo_detalle,incluye_complemento) VALUES (?,?,?,?,?,?,?,?,?)";
+        String sqlCuenta =
+                "SELECT COUNT(*) FROM equipos WHERE cliente_id=? AND tipo=?";
+
+        String sqlInsert =
+                "INSERT INTO equipos "
+                + "(codigo, tipo, marca, modelo, incluye_casco, estado, "
+                + "cliente_id, tipo_detalle, incluye_complemento) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
         Connection conexion = null;
+
         try {
             conexion = ConexionBD.getConnection();
             conexion.setAutoCommit(false);
-            int clienteId = buscarClienteId(conexion, equipo.getCliente().getRut());
+
+            int clienteId = buscarClienteId(
+                    conexion,
+                    equipo.getCliente().getRut()
+            );
+
             bloquearCliente(conexion, clienteId);
-            try (PreparedStatement cuenta = conexion.prepareStatement(sqlCuenta)) {
+
+            try (PreparedStatement cuenta =
+                         conexion.prepareStatement(sqlCuenta)) {
                 cuenta.setInt(1, clienteId);
                 cuenta.setString(2, equipo.getTipo());
+
                 try (ResultSet resultado = cuenta.executeQuery()) {
-                    int total = 0;
-                    while (resultado.next()) total++;
-                    if (total >= 3) throw new PersistenciaException("El cliente ya alcanz\u00F3 el m\u00E1ximo de 3 " + ("Esqu\u00ED".equals(equipo.getTipo()) ? "esqu\u00EDs" : "tablas de snowboard") + ".");
+                    resultado.next();
+
+                    if (resultado.getInt(1) >= 3) {
+                        String tipo = Esqui.TIPO.equalsIgnoreCase(equipo.getTipo())
+                                ? "esquís"
+                                : "tablas de snowboard";
+
+                        throw new PersistenciaException(
+                                "El cliente ya alcanzó el máximo de 3 "
+                                + tipo + "."
+                        );
+                    }
                 }
             }
-            try (PreparedStatement insertar = conexion.prepareStatement(sqlInsert, Statement.RETURN_GENERATED_KEYS)) {
+
+            try (PreparedStatement insertar = conexion.prepareStatement(
+                    sqlInsert,
+                    Statement.RETURN_GENERATED_KEYS
+            )) {
                 insertar.setString(1, equipo.getCodigo());
                 insertar.setString(2, equipo.getTipo());
                 insertar.setString(3, equipo.getMarca());
@@ -91,18 +163,33 @@ public class EquipoDaoMySQL implements EquipoDAO {
                 insertar.setInt(7, clienteId);
                 insertar.setString(8, detalleTipo(equipo));
                 insertar.setBoolean(9, complemento(equipo));
+
                 insertar.executeUpdate();
-                try (ResultSet claves = insertar.getGeneratedKeys()) { if (claves.next()) equipo.setId(claves.getInt(1)); }
+
+                try (ResultSet claves = insertar.getGeneratedKeys()) {
+                    if (claves.next()) {
+                        equipo.setId(claves.getInt(1));
+                    }
+                }
             }
+
             conexion.commit();
+
         } catch (PersistenciaException e) {
             revertir(conexion);
             throw e;
         } catch (SQLException e) {
             revertir(conexion);
-            throw new PersistenciaException("No se pudo registrar el equipo. Revisa que el código no esté repetido y que MySQL esté disponible.", e);
+            throw new PersistenciaException(
+                    "No se pudo registrar el equipo: " + e.getMessage(), e
+            );
         } finally {
-            if (conexion != null) try { conexion.close(); } catch (SQLException e) { }
+            if (conexion != null) {
+                try {
+                    conexion.close();
+                } catch (SQLException e) {
+                }
+            }
         }
     }
     @Override
@@ -157,25 +244,41 @@ public class EquipoDaoMySQL implements EquipoDAO {
         }
     }
 
-    private void bloquearCliente(Connection conexion, int clienteId) throws SQLException {
-        try (PreparedStatement sentencia = conexion.prepareStatement("SELECT id FROM clientes WHERE id=? FOR UPDATE")) {
-            sentencia.setInt(1, clienteId);
+    private int buscarClienteId(Connection conexion, int rut)
+            throws SQLException {
+        try (PreparedStatement sentencia =
+                conexion.prepareStatement(
+                        "SELECT id FROM clientes WHERE rut=?")) {
+            sentencia.setInt(1, rut);
+
             try (ResultSet resultado = sentencia.executeQuery()) {
-                if (!resultado.next()) throw new SQLException("El cliente seleccionado no existe.");
+                if (resultado.next()) {
+                    return resultado.getInt(1);
+                }
             }
         }
-    }
-    private int buscarClienteId(Connection conexion, String rut) throws SQLException {
-        try (PreparedStatement sentencia = conexion.prepareStatement("SELECT id FROM clientes WHERE rut=?")) {
-            sentencia.setString(1, rut);
-            try (ResultSet resultado = sentencia.executeQuery()) { if (resultado.next()) return resultado.getInt(1); }
-        }
+
         throw new SQLException("El cliente seleccionado no existe.");
     }
 
     private String detalleTipo(Equipo equipo) { return equipo instanceof Esqui ? ((Esqui) equipo).getTipoEsqui() : ((Snowboard) equipo).getTipoSnowboard(); }
     private boolean complemento(Equipo equipo) { return equipo instanceof Esqui ? ((Esqui) equipo).isIncluyeGuantes() : ((Snowboard) equipo).isIncluyeMunequeras(); }
     private void revertir(Connection conexion) { if (conexion != null) try { conexion.rollback(); } catch (SQLException ignored) { } }
+    
+    private void bloquearCliente(Connection conexion, int clienteId)
+            throws SQLException {
+        String sql = "SELECT id FROM clientes WHERE id=? FOR UPDATE";
+
+        try (PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+            sentencia.setInt(1, clienteId);
+
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                if (!resultado.next()) {
+                    throw new SQLException("El cliente seleccionado no existe.");
+                }
+            }
+        }
+    }
 }
 
 
