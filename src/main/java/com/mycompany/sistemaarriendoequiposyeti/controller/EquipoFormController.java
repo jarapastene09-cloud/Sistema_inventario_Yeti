@@ -116,25 +116,38 @@ public class EquipoFormController {
             if (cliente == null) throw new IllegalArgumentException("Selecciona un cliente o registra uno nuevo.");
             return cliente;
         }
-        return new Cliente(txtRut.getText(), txtNombre.getText(), txtTelefono.getText());
+        return new Cliente(
+        Integer.parseInt(txtRut.getText().trim()),
+        txtNombre.getText(),
+        txtTelefono.getText()
+);
     }
 
-    private void validarCodigoLibre(String codigo) throws PersistenciaException {
-        if (repository.obtenerEquipos().stream().anyMatch(e -> e.getCodigo().equals(codigo))) {
-            throw new IllegalArgumentException("Ya existe un equipo con el código " + codigo + ".");
-        }
-    }
-
-    private void guardarClienteNuevo(Cliente nuevo) throws PersistenciaException {
+        private void guardarClienteNuevo(Cliente nuevo)
+            throws PersistenciaException {
         for (Cliente existente : repository.obtenerClientes()) {
-            if (!existente.getRut().equals(nuevo.getRut())) continue;
-            boolean mismosDatos = existente.getNombreCompleto().equalsIgnoreCase(nuevo.getNombreCompleto())
-                    && existente.getTelefono().equals(nuevo.getTelefono());
-            if (!mismosDatos) throw new IllegalArgumentException("Ese RUT ya está registrado. Desmarca “Registrar cliente nuevo” y selecciónalo de la lista.");
+            if (existente.getRut() != nuevo.getRut()) {
+                continue;
+            }
+
+            boolean mismosDatos =
+                    existente.getNombreCompleto()
+                            .equalsIgnoreCase(nuevo.getNombreCompleto())
+                    && existente.getTelefono()
+                            .equals(nuevo.getTelefono());
+
+            if (!mismosDatos) {
+                throw new IllegalArgumentException(
+                        "Ese RUT ya está registrado. Desmarca "
+                        + "“Registrar cliente nuevo” y selecciónalo de la lista."
+                );
+            }
+
             return;
         }
-        repository.guardarCliente(nuevo);
-    }
+
+    repository.guardarCliente(nuevo);
+}
 
     private Equipo crearEquipo(Cliente cliente) {
         String tipo = cbTipo.getValue();
@@ -170,5 +183,18 @@ public class EquipoFormController {
     }
 
     private void cerrar() { ((Stage) btnGuardar.getScene().getWindow()).close(); }
+    
+    private void validarCodigoLibre(String codigo)
+            throws PersistenciaException {
+        boolean existe = repository.obtenerEquipos().stream()
+                .anyMatch(e -> e.getCodigo().equalsIgnoreCase(codigo));
+
+        if (existe) {
+            throw new IllegalArgumentException(
+                    "Ya existe un equipo con el código " + codigo + "."
+            );
+        }
+    }
 }
+
 
